@@ -181,9 +181,9 @@ TEST(FunctionCallTest, ComputeVariadicCconvFragmentSize) {
               IsOkAndHolds(sizeof(int32_t) + 2 * sizeof(float)));
 
   // Span elements have alignment padding.
-  // "CiriD" with count=2: span_count (4) + 2 * (i32 (4) + 4 pad + ref (16) +
-  //                       i32 (4)) + 4 trailing padding
-  //                     = 4 + 2*28 + 4 = 64
+  // "CiriD" with count=2: span_count (4) + 4 pad + 2 * (i32 (4) + 4 pad +
+  //                       ref (16) + i32 (4))
+  //                     = 8 + 2*28 = 64
   EXPECT_THAT(ComputeCconvFragmentSize("CiriD", {2}), IsOkAndHolds(64));
 }
 

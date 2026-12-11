@@ -181,19 +181,22 @@ static_assert(offsetof(iree_vm_register_list_t, registers) == 2,
 // the calling convention format is directly queried from the callee module.
 //
 // Encoding:
-// - all types have 4 byte alignment (even if their natural alignment is higher)
+// - all types have 4 or 8 byte alignment
 // - variadic tuples are encoded as a 4-byte count prefix and the tuple values
+//   with the first value aligned to the largest alignment in the tuple
 //
 // For example, (i32, tuple<!vm.ref<?>, i32>..., i32) is encoded as:
 //    4b: i32
 //    4b: tuple count
 //    repeated:
+//      0-4b: padding
 //      8b-16b: iree_vm_ref_t
 //      4b: i32
 //    4b: i32
 //
 // When padding, (i32, i64, !vm.ref<?>, i32) is encoded as:
 //    4b: i32
+//    4b: padding
 //    8b: i64
 //    8-16b: iree_vm_ref_t
 //    4b: i32

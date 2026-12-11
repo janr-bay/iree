@@ -328,7 +328,7 @@ static iree_status_t iree_vm_bytecode_external_leave(
         iree_vm_ref_retain_or_move(
             src_reg & IREE_VM_ISA_REF_REGISTER_MOVE_BIT,
             &callee_registers->ref[src_reg & IREE_VM_ISA_REF_REGISTER_MASK],
-            (iree_vm_ref_t*)p);  // safe unaligned
+            (iree_vm_ref_t*)p);
         p += sizeof(iree_vm_ref_t);
       } break;
     }
@@ -525,7 +525,7 @@ static void iree_vm_bytecode_populate_import_cconv_arguments(
         iree_vm_ref_retain_or_move(
             src_reg & IREE_VM_ISA_REF_REGISTER_MOVE_BIT,
             &caller_registers.ref[src_reg & IREE_VM_ISA_REF_REGISTER_MASK],
-            (iree_vm_ref_t*)p);  // safe unaligned
+            (iree_vm_ref_t*)p);
         p += sizeof(iree_vm_ref_t);
       } break;
       case IREE_VM_CCONV_TYPE_SPAN_START: {
@@ -595,7 +595,7 @@ static void iree_vm_bytecode_populate_import_cconv_arguments(
                     src_reg & IREE_VM_ISA_REF_REGISTER_MOVE_BIT,
                     &caller_registers
                          .ref[src_reg & IREE_VM_ISA_REF_REGISTER_MASK],
-                    (iree_vm_ref_t*)p);  // safe unaligned
+                    (iree_vm_ref_t*)p);
                 p += sizeof(iree_vm_ref_t);
               } break;
             }
@@ -758,7 +758,7 @@ static iree_status_t iree_vm_bytecode_issue_import_call(
       case IREE_VM_CCONV_TYPE_REF:
         p = iree_vm_bytecode_align_ptr(p, iree_alignof(iree_vm_ref_t));
         iree_vm_ref_move(
-            (iree_vm_ref_t*)p,  // safe unaligned
+            (iree_vm_ref_t*)p,
             &caller_registers.ref[dst_reg & IREE_VM_ISA_REF_REGISTER_MASK]);
         p += sizeof(iree_vm_ref_t);
         break;
